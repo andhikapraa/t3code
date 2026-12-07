@@ -55,7 +55,7 @@ export function ScheduledTasksPage(target: {
     <SidebarInset className="h-dvh min-h-0 overflow-hidden overscroll-y-none isolate">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
         <WorkspacePageHeader electron={isElectron}>
-          <WorkspaceBreadcrumb ariaLabel={gt("Scheduled tasks breadcrumb")}>
+          <WorkspaceBreadcrumb ariaLabel={gt`Scheduled tasks breadcrumb`}>
             <WorkspaceBreadcrumbItem current>
               <h1>
                 <T>Scheduled tasks</T>
@@ -67,7 +67,7 @@ export function ScheduledTasksPage(target: {
           <WorkspacePageContainer className="gap-8">
             <SettingsScopeProvider search={ALL_SCOPE} onChange={ignoreScopeChange}>
               <ScheduleWithAgentComposer />
-              <ScheduledTaskList {...target} title={gt("Tasks")} />
+              <ScheduledTaskList {...target} title={gt`Tasks`} />
             </SettingsScopeProvider>
           </WorkspacePageContainer>
         </div>
@@ -119,7 +119,7 @@ function ScheduleWithAgentComposer() {
         key: `${entry.environmentId}:scratch`,
         environmentId: entry.environmentId,
         project: null,
-        label: gt("No project"),
+        label: gt`No project`,
       }));
     return [...projectTargets, ...scratchTargets];
   })();
@@ -187,7 +187,7 @@ function ComposerForm({
     setSending(true);
     const project =
       target.project ??
-      (await openScratchProject(environmentId, gt("Could not start the setup thread")));
+      (await openScratchProject(environmentId, gt`Could not start the setup thread`));
     if (!project) {
       sendingRef.current = false;
       setSending(false);
@@ -233,7 +233,7 @@ function ComposerForm({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("Could not start the setup thread"),
+          title: gt`Could not start the setup thread`,
           description: String(squashAtomCommandFailure(result)),
         }),
       );
@@ -257,8 +257,8 @@ function ComposerForm({
       }}
     >
       <Textarea
-        aria-label={gt("Describe a recurring task")}
-        placeholder={gt("Every weekday at 9:00, check Sentry for new errors and summarize them")}
+        aria-label={gt`Describe a recurring task`}
+        placeholder={gt`Every weekday at 9:00, check Sentry for new errors and summarize them`}
         unstyled
         value={prompt}
         disabled={sending}
@@ -273,7 +273,7 @@ function ComposerForm({
       <div className="flex items-center gap-1">
         <Select value={target.key} onValueChange={(value) => value && onTargetChange(value)}>
           <SelectTrigger
-            aria-label={gt("Project")}
+            aria-label={gt`Project`}
             size="compact"
             variant="ghost"
             className="w-auto min-w-0"
@@ -315,7 +315,7 @@ function ComposerForm({
           size="icon-sm"
           className="ml-auto"
           disabled={!canSend}
-          aria-label={gt("Set up with agent")}
+          aria-label={gt`Set up with agent`}
         >
           <ArrowUpIcon />
         </Button>

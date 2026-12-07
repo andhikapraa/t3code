@@ -1,7 +1,7 @@
 import {
   CommandId,
   type OrchestrationV2AppThread,
-  ThreadHandoffError,
+  NewThreadHandoffError,
   type ThreadHandoffInput,
   type ThreadHandoffResult,
 } from "@t3tools/contracts";
@@ -28,11 +28,11 @@ export class ThreadHandoff extends Context.Service<
   {
     readonly handoff: (
       input: ThreadHandoffInput,
-    ) => Effect.Effect<ThreadHandoffResult, ThreadHandoffError>;
+    ) => Effect.Effect<ThreadHandoffResult, NewThreadHandoffError>;
   }
 >()("t3/orchestration-v2/ThreadHandoff") {}
 
-const isHandoffError = Schema.is(ThreadHandoffError);
+const isHandoffError = Schema.is(NewThreadHandoffError);
 
 /** The new thread shares the source's checkout: its worktree when it has one, else the root. */
 export function handoffWorkspaceStrategy(
@@ -50,7 +50,7 @@ const make = Effect.gen(function* () {
   const providerInstances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
   const launches = yield* ThreadLaunch.ThreadLaunchService;
 
-  const unavailable = (message: string) => new ThreadHandoffError({ message });
+  const unavailable = (message: string) => new NewThreadHandoffError({ message });
 
   const run = Effect.fn("ThreadHandoff.handoff")(function* (input: ThreadHandoffInput) {
     const thread = yield* projections.getThread(input.threadId);
@@ -84,7 +84,9 @@ const make = Effect.gen(function* () {
         modelSelection: thread.modelSelection,
         focus: input.focus,
       })
-      .pipe(Effect.mapError((cause) => new ThreadHandoffError({ message: cause.detail, cause })));
+      .pipe(
+        Effect.mapError((cause) => new NewThreadHandoffError({ message: cause.detail, cause })),
+      );
 
     const commandId = CommandId.make(yield* randomUuidV4);
     const launched = yield* launches.launch({
@@ -108,7 +110,7 @@ const make = Effect.gen(function* () {
       Effect.mapError((cause) =>
         isHandoffError(cause)
           ? cause
-          : new ThreadHandoffError({ message: "Could not hand off this thread.", cause }),
+          : new NewThreadHandoffError({ message: "Could not hand off this thread.", cause }),
       ),
     );
 

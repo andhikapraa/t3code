@@ -20,8 +20,8 @@ export const ThreadHandoffResult = Schema.Struct({
 });
 export type ThreadHandoffResult = typeof ThreadHandoffResult.Type;
 
-export class ThreadHandoffError extends Schema.TaggedError<ThreadHandoffError>()(
-  "ThreadHandoffError",
+export class NewThreadHandoffError extends Schema.TaggedError<NewThreadHandoffError>()(
+  "NewThreadHandoffError",
   {
     message: Schema.String,
     cause: Schema.optional(Schema.Defect()),

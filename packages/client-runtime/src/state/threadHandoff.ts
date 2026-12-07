@@ -1,5 +1,4 @@
-import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import { mFallback, msg, type M } from "gt-i18n";
 
 /**
  * Handoffs (`/handoff`): continue a thread's work in a new thread in the same
@@ -19,15 +18,12 @@ export function parseHandoffCommand(text: string): string | null {
 const HANDOFF_FOCUS_MAX_CHARS = 20_000;
 
 /** Why a parsed `/handoff` focus cannot be sent, or null when it can. */
-export function handoffBlockReason(
-  focus: string,
-  resolve: MFunctionType = mFallback,
-): string | null {
+export function handoffBlockReason(focus: string, resolve: M = mFallback): string | null {
   return focus.length > HANDOFF_FOCUS_MAX_CHARS
     ? resolve(
-        msg("Handoff focus is limited to {limit} characters.", {
+        msg`Handoff focus is limited to ${{
           limit: HANDOFF_FOCUS_MAX_CHARS.toLocaleString("en-US"),
-        }),
+        }} characters.`,
       )
     : null;
 }

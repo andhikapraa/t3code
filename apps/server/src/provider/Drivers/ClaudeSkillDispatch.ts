@@ -1,11 +1,15 @@
 import type { ServerProviderSkill } from "@t3tools/contracts";
+import { SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
 
 /**
  * Claude expands one skill per message only when `/name` starts the text block.
  * Everything after the name, including newlines or a second `/x`, becomes `ARGUMENTS`.
  * https://github.com/anthropics/claude-code/issues/87113
  */
-import { SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
+
+export function hasClaudeSkillMention(text: string): boolean {
+  return !text.matchAll(SKILL_MENTION_PATTERN).next().done;
+}
 
 export type ClaudeSkillTarget = Pick<ServerProviderSkill, "path" | "userInvocationOnly">;
 
