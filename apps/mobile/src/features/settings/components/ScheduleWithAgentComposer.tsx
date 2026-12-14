@@ -174,7 +174,6 @@ function ComposerForm({
         branch: null,
         worktreePath: null,
         startFromOrigin: false,
-        worktreeBranchName: "",
       }),
     });
     sendingRef.current = false;

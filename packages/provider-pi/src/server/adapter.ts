@@ -5578,7 +5578,7 @@ function piQuestion(
   const detail = [recordString(event, "message"), recordString(event, "placeholder")].find(
     (text) => text !== undefined && text.trim().length > 0,
   );
-  const split = titleBody.length > 0;
+  const split = method !== "input" && titleBody.length > 0;
   const titleOnlyHeader = split ? titleHead.trim() : "Question";
   const questionTitle = title.trim() ? title : "Question";
   return {

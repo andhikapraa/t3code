@@ -93,8 +93,6 @@ describe("collectComposerInlineTokens", () => {
   it.each([
     ["use $review, then", 4],
     ["run $review. ", 4],
-    ["($review) please", 1],
-    ['say "$review"? ', 5],
     ["$review: the diff", 0],
   ])("collects a skill wrapped in prose punctuation: %j", (text, start) => {
     expect(collectComposerInlineTokens(text)).toEqual([

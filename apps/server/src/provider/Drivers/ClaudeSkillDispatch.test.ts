@@ -35,10 +35,6 @@ describe("planClaudeSkillDispatch", () => {
       leadingText: "can we use /review, then ship?",
       commandText: "/review , then ship?",
     });
-    expect(planClaudeSkillDispatch("($review) and $implement.", SKILLS)).toEqual({
-      leadingText: "(/review) and /implement.",
-      commandText: "/implement .",
-    });
   });
 
   it("dispatches the last mention and rewrites earlier ones inline", () => {

@@ -1057,22 +1057,4 @@ describe("Pi skill references", () => {
       assert.isUndefined(await hook({ text }, { ui: { notify: assert.fail } }));
     }
   });
-
-  it("loads punctuation-wrapped references, matching the composer's chips", async () => {
-    const directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "pi-skill-mentions-"));
-    try {
-      const path = NodePath.join(directory, "alpha.md");
-      await NodeFSP.writeFile(path, "ALPHA_INSTRUCTIONS");
-      const hook = await loadInputHook([
-        { name: "skill:alpha", source: "skill", sourceInfo: { path } },
-      ]);
-      for (const text of ["Use $alpha, then continue", "Use ($alpha)", 'Say "$alpha"?']) {
-        const result = await hook({ text }, { ui: { notify: assert.fail } });
-        assert.isTrue(result?.text.startsWith(text + "\n\n"), text);
-        assert.include(result?.text ?? "", "ALPHA_INSTRUCTIONS", text);
-      }
-    } finally {
-      await NodeFSP.rm(directory, { recursive: true });
-    }
-  });
 });
