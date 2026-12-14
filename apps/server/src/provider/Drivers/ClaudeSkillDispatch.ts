@@ -54,11 +54,11 @@ export function planClaudeSkillDispatch(
   promptWithInlineSlashes = `${promptWithInlineSlashes}${prompt.slice(cursor)}`.trimEnd();
 
   const trailing = prompt.slice(last.end);
+  // Claude splits slash command names on whitespace, so separate immediate punctuation from `/name`.
+  const commandSeparator = trailing.length > 0 && !/^\s/.test(trailing) ? " " : "";
   return {
     leadingText:
       prompt.slice(0, last.start).trim().length > 0 ? promptWithInlineSlashes : undefined,
-    // The CLI reads the command name up to whitespace, so separate punctuation
-    // that wrapped the mention (`$review, then`) from the name.
-    commandText: `/${last.name}${/^[^\s]/.test(trailing) ? " " : ""}${trailing}`.trimEnd(),
+    commandText: `/${last.name}${commandSeparator}${trailing}`.trimEnd(),
   };
 }

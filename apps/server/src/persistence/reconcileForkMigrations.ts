@@ -27,15 +27,20 @@ export const reconcileForkMigrations = Effect.fn("reconcileForkMigrations")(func
   throughId?: number,
 ) {
   const sql = yield* SqlClient.SqlClient;
+  const selectForkRows = Effect.gen(function* () {
+    const tables = yield* sql`
+      SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'effect_sql_migrations'
+    `;
+    if (tables.length === 0) return [];
+    return yield* sql<{ readonly migration_id: number }>`
+      SELECT migration_id FROM effect_sql_migrations WHERE name = ${FORK_MIGRATION_NAME}
+    `;
+  });
+  // Read first: the transaction takes the write lock, and startup must not contend for a no-op.
+  if ((yield* selectForkRows).length === 0) return [];
   return yield* sql.withTransaction(
     Effect.gen(function* () {
-      const tables = yield* sql`
-        SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'effect_sql_migrations'
-      `;
-      if (tables.length === 0) return [];
-      const forkRows = yield* sql<{ readonly migration_id: number }>`
-        SELECT migration_id FROM effect_sql_migrations WHERE name = ${FORK_MIGRATION_NAME}
-      `;
+      const forkRows = yield* selectForkRows;
       const reconciled: Array<readonly [number, string]> = [];
       for (const { migration_id: id } of forkRows) {
         if (throughId !== undefined && id > throughId) continue;
