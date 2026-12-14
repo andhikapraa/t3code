@@ -1,0 +1,23 @@
+packages/provider-pi/src/server/adapter.ts
+  s_f383c0fbb3ce85::t_bf95674d89a0fc 5581
+apps/server/src/persistence/reconcileForkMigrations.ts
+  s_f383c0fbb3ce85::t_afbe2779e70256 5
+apps/server/src/provider/agentContextBudget.json
+  s_f383c0fbb3ce85::t_8022f6cdd7c3b8 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a80eafef4b5f496ced0bdd013fd0a091bb51a031",
+  "prompts": {},
+  "sessions": {
+    "s_f383c0fbb3ce85": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a27665-a4c2-757a-a0eb-91b31590f5af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Muhammad Andhika Prasetya <andhikapraa@gmail.com>"
+    }
+  }
+}
