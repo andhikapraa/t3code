@@ -1258,10 +1258,7 @@ const ORCHESTRATION_READ_WS_RPC_TAGS = [
 ] as const;
 export const OrchestrationReadWsRpcGroup = pickServerWsRpcGroup(ORCHESTRATION_READ_WS_RPC_TAGS);
 
-const ORCHESTRATION_DISPATCH_WS_RPC_TAGS = [
-  ORCHESTRATION_V2_WS_METHODS.dispatchCommand,
-  WS_METHODS.threadHandoff,
-] as const;
+const ORCHESTRATION_DISPATCH_WS_RPC_TAGS = [ORCHESTRATION_V2_WS_METHODS.dispatchCommand] as const;
 export const OrchestrationDispatchWsRpcGroup = pickServerWsRpcGroup(
   ORCHESTRATION_DISPATCH_WS_RPC_TAGS,
 );
@@ -3143,7 +3140,6 @@ export const layerOrchestrationDispatchWsRpc = (options: {
         | DocumentText.DocumentText
       >();
       const threadLaunch = yield* ThreadLaunchService.ThreadLaunchService;
-      const newThreadHandoff = yield* NewThreadHandoff.ThreadHandoff;
       const startup = yield* ServerRuntimeStartup.ServerRuntimeStartup;
       const analytics = yield* AnalyticsService.AnalyticsService;
       const recordClientCommandAnalytics = (command: OrchestrationV2Command) => {
@@ -3219,13 +3215,6 @@ export const layerOrchestrationDispatchWsRpc = (options: {
                   }),
                 ),
             ),
-          ),
-        [WS_METHODS.threadHandoff]: (input) =>
-          startup.enqueueCommand(newThreadHandoff.handoff(input)).pipe(
-            Effect.catchTags({
-              ServerRuntimeStartupError: (cause) =>
-                new NewThreadHandoffError({ message: "The server is not ready yet.", cause }),
-            }),
           ),
       });
     }),
@@ -3429,6 +3418,7 @@ const layerWsRpc = (
         const peerThreadRelay = yield* PeerThreadRelay.PeerThreadRelay;
         const peerClientPairing = yield* PeerClientPairing.PeerClientPairing;
         const threadHandoff = yield* ThreadHandoff.ThreadHandoff;
+        const newThreadHandoff = yield* NewThreadHandoff.ThreadHandoff;
         const startup = yield* ServerRuntimeStartup.ServerRuntimeStartup;
         const workspaceEntries = yield* WorkspaceEntries.WorkspaceEntries;
         const workspaceFolders = yield* WorkspaceFolders.WorkspaceFolders;
@@ -4301,6 +4291,13 @@ const layerWsRpc = (
               cwd,
             });
           }),
+          [WS_METHODS.threadHandoff]: (input) =>
+            startup.enqueueCommand(newThreadHandoff.handoff(input)).pipe(
+              Effect.catchTags({
+                ServerRuntimeStartupError: (cause) =>
+                  new NewThreadHandoffError({ message: "The server is not ready yet.", cause }),
+              }),
+            ),
           [WS_METHODS.threadHandoffOptions]: ({ threadId }) =>
             Effect.annotateCurrentSpan({ "orchestration_v2.thread_id": threadId }).pipe(
               Effect.andThen(threadHandoff.options(threadId)),
