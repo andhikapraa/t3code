@@ -1,0 +1,21 @@
+apps/server/src/ws.ts
+  s_f383c0fbb3ce85::t_11a9efe29b4c05 1261,3421,4294-4300
+packages/client-runtime/src/state/threadHandoff.ts
+  s_f383c0fbb3ce85::t_e79269439fa96f 1,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bf57a8b5be84017d634bf6a161466d4e3c3bdb26",
+  "prompts": {},
+  "sessions": {
+    "s_f383c0fbb3ce85": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a27665-a4c2-757a-a0eb-91b31590f5af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Muhammad Andhika Prasetya <andhikapraa@gmail.com>"
+    }
+  }
+}
