@@ -32,7 +32,8 @@ import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { ScheduledTaskList } from "../settings/ScheduledTasksSettings";
 import { SettingsScopeProvider } from "../settings/SettingsScopeContext";
-import { scheduledTaskDefaultModel } from "../settings/scheduledTasksSettings.logic";
+import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
+import { useManagedPolicy } from "~/state/managedPolicy";
 import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SidebarInset } from "../ui/sidebar";
@@ -161,13 +162,15 @@ function ComposerForm({
   const settings = useEnvironmentSettings(environmentId);
   const providers =
     useAtomValue(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS;
+  const managedPolicy = useManagedPolicy(environmentId);
   const instanceEntries = providerInstanceEntriesFor(
     providers,
     settings,
     target.project?.id ?? null,
   );
   const selection =
-    pickedModel ?? scheduledTaskDefaultModel(settings, target.project, instanceEntries);
+    pickedModel ??
+    scheduledTaskDefaultModel({ settings, providers, managedPolicy }, target.project);
   const activeInstanceId =
     selection?.instanceId ?? instanceEntries[0]?.instanceId ?? ("" as ProviderInstanceId);
   const activeModel = selection?.model ?? "";

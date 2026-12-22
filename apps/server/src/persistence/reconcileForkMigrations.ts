@@ -4,7 +4,11 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 const FORK_MIGRATION_NAME = "ScheduledTasksLastRunThread";
 
-type MigrationEntry<E> = readonly [number, string, Effect.Effect<unknown, E, SqlClient.SqlClient>];
+type MigrationEntry<E> = readonly [
+  id: number,
+  name: string,
+  load: () => Promise<{ readonly default: Effect.Effect<unknown, E, SqlClient.SqlClient> }>,
+];
 
 /**
  * The fork's only schema change. It runs after the migrator, outside the migration table,
@@ -52,7 +56,8 @@ export const reconcileForkMigrations = Effect.fn("reconcileForkMigrations")(func
           `;
           continue;
         }
-        const [, name, migration] = upstream;
+        const [, name, load] = upstream;
+        const { default: migration } = yield* Effect.promise(load);
         yield* migration.pipe(
           Effect.mapError(
             (cause) =>

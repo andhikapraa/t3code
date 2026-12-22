@@ -397,6 +397,23 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     },
   });
 
+  // RPC has no continue command, so T3's Resume runs this. Pi leaves failed and aborted replies
+  // out of model context, so a hidden note continues from the last complete step.
+  pi.registerCommand(piMcpConfig.RESUME_COMMAND, {
+    description: "Continue the stopped turn without a new user message",
+    handler: async () => {
+      pi.sendMessage(
+        {
+          customType: piMcpConfig.RESUME_COMMAND,
+          content:
+            "The previous response stopped before finishing. Continue the task from where it stopped.",
+          display: false,
+        },
+        { triggerTurn: true },
+      );
+    },
+  });
+
   // Off until T3 asks, so the status exists only while background compaction is on.
   let reportsCompactionPoint = false;
   const reportCompactionPoint = (

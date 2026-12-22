@@ -23,7 +23,7 @@ import { projectEnvironment } from "../../../state/projects";
 import { threadEnvironment } from "../../../state/threads";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import type { SettingsTarget } from "../settings-environment-filter";
-import { scheduledTaskDefaultModel } from "../scheduledTaskDraft";
+import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
 import { SettingsSection } from "./SettingsSection";
 
 /**
