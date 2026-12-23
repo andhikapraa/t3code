@@ -65,6 +65,7 @@ export const RelayHyperdrive = Effect.gen(function* () {
     caching: {
       disabled: true,
     },
-    originConnectionLimit: 40,
+    // Fork: the Cloudflare plan caps this at 20; upstream uses 40.
+    originConnectionLimit: 20,
   });
 });
